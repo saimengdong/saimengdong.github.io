@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>从零搭建一个科技风个人博客 · dev Blog</title>
+  <meta name="description" content="不用 Hexo、不依赖框架，用原生 HTML/CSS/JS 打造科技风博客并通过 GitHub Pages 免费上线。" />
+  <meta name="theme-color" content="#050810" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar">
+    <a class="nav-logo" href="../index.html">&lt;hello /&gt;</a>
+    <div class="nav-links"><a class="nav-link" href="../index.html#blog">← 返回博客</a></div>
+  </nav>
+
+  <article class="article-wrap">
+    <a class="article-back" href="../index.html#blog">← 返回文章列表</a>
+    <header class="article-header">
+      <h1 class="article-title">从零搭建一个科技风个人博客</h1>
+      <div class="article-meta">
+        <span>2026-12-07</span>
+        <span class="dot-sep">阅读约 8 分钟</span>
+        <span class="dot-sep">作者：saimengdong</span>
+      </div>
+    </header>
+    <div class="article-cover"></div>
+
+    <div class="article-content">
+      <h2>为什么不用现成的博客框架</h2>
+      <p>Hexo、Hugo、Astro 都很好，但博客是开发者「门面」的一部分。与其学习框架的配置项，不如亲手实现一个：</p>
+      <ul>
+        <li><strong>理解每一行代码</strong>，出问题知道从哪查；</li>
+        <li><strong>零构建零依赖</strong>，双击 HTML 就能跑，永远不过期；</li>
+        <li><strong>部署免费</strong>，GitHub Pages 直接托管，推送即上线。</li>
+      </ul>
+
+      <h2>技术选型与实现思路</h2>
+      <p>核心只有三件事：<strong>视觉</strong>、<strong>动效</strong>、<strong>结构</strong>。</p>
+      <h3>1. 视觉：深色 + 霓虹渐变</h3>
+      <p>用 CSS 变量定义一套主题色，背景用 <code>#050810</code> 的近黑色，点缀青色 <code>#22d3ee</code> 与紫色 <code>#8b5cf6</code>，渐变色用于标题与按钮。一层 <code>repeating-linear-gradient</code> 实现 CRT 扫描线纹理，再叠加一层径向渐变网格线，科技感就出来了。</p>
+      <h3>2. 动效：粒子网络背景</h3>
+      <p>Canvas 上撒点、连线。粒子速度缓慢随机游走，距离小于阈值就画一条透明度随距离衰减的线，鼠标移动时粒子会轻微靠近。代码不到 100 行：</p>
+      <pre><code>for (const p of particles) {
+  p.x += p.vx; p.y += p.vy;
+  // 鼠标吸附：距离小于 180px 时轻微偏移
+  if (dist &lt; 180) { p.x += (dx / dist) * 0.12; }
+}</code></pre>
+      <h3>3. 结构：语义化 HTML + 渐进增强</h3>
+      <p>内容全部写在语义化标签里，JS 只负责特效。即使禁用 JavaScript，文章依然可读——这是「渐进增强」的基本功。</p>
+
+      <h2>部署到 GitHub Pages</h2>
+      <ol>
+        <li>仓库命名 <code>用户名.github.io</code>，如 <code>saimengdong.github.io</code>；</li>
+        <li>代码推送到 <code>main</code> 分支；</li>
+        <li>用户主页仓库会自动启用 Pages，访问 <code>https://用户名.github.io</code> 即可。</li>
+      </ol>
+      <blockquote>用户主页仓库（&lt;user&gt;.github.io）在推送到默认分支后自动构建；项目仓库需要手动在 Settings → Pages 里选择源分支。</blockquote>
+
+      <h2>总结</h2>
+      <p>最简单的方案往往最耐久。一个晚上就能搭起来、不需要任何维护成本的博客，比任何「完美但永远在路上」的项目都更有意义。</p>
+    </div>
+
+    <nav class="article-nav">
+      <span></span>
+      <a href="web-performance-checklist.html">下一篇：前端性能优化清单 →</a>
+    </nav>
+  </article>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> saimengdong · Built with vanilla JS · Deployed on GitHub Pages</p>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

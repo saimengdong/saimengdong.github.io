@@ -1,0 +1,8 @@
+# Local tooling & credentials — never commit
+.tools/
+.github-config/
+*.pem
+*.key
+.env
+.DS_Store
+Thumbs.db

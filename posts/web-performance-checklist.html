@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>现代前端性能优化清单 · dev Blog</title>
+  <meta name="description" content="从关键渲染路径、资源加载到运行时性能，整理一份拿来即用的现代前端性能优化 Checklist。" />
+  <meta name="theme-color" content="#050810" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar">
+    <a class="nav-logo" href="../index.html">&lt;hello /&gt;</a>
+    <div class="nav-links"><a class="nav-link" href="../index.html#blog">← 返回博客</a></div>
+  </nav>
+
+  <article class="article-wrap">
+    <a class="article-back" href="../index.html#blog">← 返回文章列表</a>
+    <header class="article-header">
+      <h1 class="article-title">现代前端性能优化清单：让页面快到飞起</h1>
+      <div class="article-meta">
+        <span>2026-11-20</span>
+        <span class="dot-sep">阅读约 10 分钟</span>
+        <span class="dot-sep">作者：saimengdong</span>
+      </div>
+    </header>
+    <div class="article-cover"></div>
+
+    <div class="article-content">
+      <h2>一句话原则</h2>
+      <p><strong>少传、少算、少重排；能懒就懒，能省就省。</strong>下面按优化生效时机分层。</p>
+
+      <h2>一、传输层：让字节数下来</h2>
+      <ul>
+        <li>开启 <strong>Brotli</strong> 压缩（br 优先级高于 gzip）；</li>
+        <li>图片用 <strong>WebP/AVIF</strong>，首屏大图用 <code>&lt;img fetchpriority="high"&gt;</code>；</li>
+        <li>非首屏图片一律 <code>loading="lazy"</code> + <code>decoding="async"</code>；</li>
+        <li>静态资源用 <strong>HTTP 缓存</strong>：文件名带 hash + <code>Cache-Control: immutable</code>；</li>
+        <li>字体子集化、<code>font-display: swap</code>，避免 FOIT。</li>
+      </ul>
+
+      <h2>二、加载关键路径：让首屏更早可见</h2>
+      <ol>
+        <li>内联关键 CSS（Critical CSS），其余异步加载；</li>
+        <li><code>&lt;script defer&gt;</code> 避免阻塞 DOM 解析；</li>
+        <li><code>preconnect</code> 提前连接第三方源（如统计、CDN）；</li>
+        <li>使用 <code>preload</code> 预加载首屏必需字体/图片；</li>
+        <li>SSR / SSG 直接输出 HTML，移动端弱网下差距巨大。</li>
+      </ol>
+
+      <h2>三、渲染与运行时：让交互如丝般顺滑</h2>
+      <ul>
+        <li>杜绝强制同步布局：批量读 → 批量写，或用 <code>requestAnimationFrame</code>；</li>
+        <li>长列表虚拟滚动（react-window / vue-virtual-scroller）；</li>
+        <li>频繁触发的事件（scroll / resize / mousemove）用 <strong>节流 + passive</strong>；</li>
+        <li>动画只动 <code>transform</code> 与 <code>opacity</code>，避免触发布局（layout）；</li>
+        <li>大量 DOM 读写分离，必要时 <code>contain: layout paint</code>。</li>
+      </ul>
+
+      <h2>四、度量：没有度量就没有优化</h2>
+      <p>三个核心指标（对应 Google Core Web Vitals）：</p>
+      <pre><code>LCP  &lt; 2.5s   最大内容绘制时间
+INP  &lt; 200ms  交互响应延迟（2024 年取代 FID）
+CLS  &lt; 0.1    累计布局偏移</code></pre>
+      <p>配合 <code>performance.mark()</code>、Lighthouse CI、Web Vitals 库上报真实用户数据，比实验室数据更可靠。</p>
+
+      <h2>常见坑</h2>
+      <blockquote>「加了 loading=lazy 却把首屏大图也 lazy 了」——结果 LCP 反而变差。性能优化永远先量测，再动手。</blockquote>
+      <p>记住：优化是朴素的取舍艺术，不是背口诀。先量化瓶颈，再定点消灭它。</p>
+    </div>
+
+    <nav class="article-nav">
+      <a href="tech-blog-from-scratch.html">← 上一篇：从零搭建博客</a>
+      <a href="dev-toolbox-2026.html">下一篇：Dev Toolbox 2026 →</a>
+    </nav>
+  </article>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> saimengdong · Built with vanilla JS · Deployed on GitHub Pages</p>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

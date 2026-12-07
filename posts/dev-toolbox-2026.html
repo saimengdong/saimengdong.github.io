@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的 Dev Toolbox：2026 年效率神器分享 · dev Blog</title>
+  <meta name="description" content="终端、编辑器、AI 助手、调试工具——盘点 2026 年陪我写代码的效率工具与工作流。" />
+  <meta name="theme-color" content="#050810" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar">
+    <a class="nav-logo" href="../index.html">&lt;hello /&gt;</a>
+    <div class="nav-links"><a class="nav-link" href="../index.html#blog">← 返回博客</a></div>
+  </nav>
+
+  <article class="article-wrap">
+    <a class="article-back" href="../index.html#blog">← 返回文章列表</a>
+    <header class="article-header">
+      <h1 class="article-title">我的 Dev Toolbox：2026 年效率神器分享</h1>
+      <div class="article-meta">
+        <span>2026-10-15</span>
+        <span class="dot-sep">阅读约 9 分钟</span>
+        <span class="dot-sep">作者：saimengdong</span>
+      </div>
+    </header>
+    <div class="article-cover"></div>
+
+    <div class="article-content">
+      <h2>终端与环境</h2>
+      <ul>
+        <li><strong>Windows Terminal + PowerShell 7</strong>：标签页、分屏、GPU 加速渲染，是 Windows 上最现代的终端体验；</li>
+        <li><strong>oh-my-posh</strong>：美观的提示符，git 状态、执行耗时一目了然；</li>
+        <li><strong>Git</strong>（含 <code>git ui</code> / git lens）：提交历史比记忆更可靠。</li>
+      </ul>
+
+      <h2>编辑器与 AI</h2>
+      <ul>
+        <li><strong>VS Code / Cursor</strong>：插件生态无敌，AI 补全彻底改变了「先想再敲」的节奏；</li>
+        <li><strong>AI 结对编程</strong>：让 AI 负责样板代码、测试用例与文档，人做架构与决策判断；</li>
+        <li>铁律：AI 生成的代码必须过 <strong>review → 测试 → CI</strong>，速度不是理由。</li>
+      </ul>
+
+      <h2>前端调试三件套</h2>
+      <ol>
+        <li><strong>Chrome DevTools</strong>：Performance 面板定位卡顿，Network 面板看瀑布流；</li>
+        <li><strong>React/Vue DevTools</strong>：组件树与状态时间旅行；</li>
+        <li><strong>Lighthouse CI</strong>：把性能预算写进 CI，分数掉了直接卡构建。</li>
+      </ol>
+
+      <h2>效率哲学</h2>
+      <p>工具只有三种状态：<strong>用得顺手、用但别扭、看了教程觉得好用但没打开过</strong>。第三种要坚决删除，第二种设定淘汰期限。我的判断标准：一个工具是否每天节省我 5 分钟以上？如果是，就值得花 30 分钟深入配置。</p>
+      <blockquote>工具服务于思考，而不是反过来。花 30 分钟配置一个能省 30 分钟/天的工具，是稳赚不赔的投资。</blockquote>
+    </div>
+
+    <nav class="article-nav">
+      <a href="web-performance-checklist.html">← 上一篇：前端性能优化清单</a>
+      <a href="tech-blog-from-scratch.html">回到第一篇 →</a>
+    </nav>
+  </article>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> saimengdong · Built with vanilla JS · Deployed on GitHub Pages</p>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
